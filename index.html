@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Axtar - Azerbaijan Places</title>
+    <meta
+      name="description"
+      content="Axtar is a Yelp-style discovery frontend for finding restaurants, cafes, culture, stays, and experiences across Azerbaijan."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="Axtar home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="brand-word">Axtar</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Axtar sections">
+          <a href="#results">Places</a>
+          <a href="#map">Map</a>
+          <a href="#spotlight">Today</a>
+        </nav>
+
+        <button class="icon-button" id="themeButton" type="button" title="Switch atmosphere" aria-label="Switch atmosphere">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="command-zone" aria-labelledby="pageTitle">
+          <div class="command-copy">
+            <p class="eyebrow">Azerbaijan discovery grid</p>
+            <h1 id="pageTitle">Axtar</h1>
+            <p class="summary">Find dinner in Baku, tea in Sheki, mountain stays in Shahdag, and late-night Caspian spots with a little future in the glass.</p>
+          </div>
+
+          <form class="search-panel" id="searchForm" aria-label="Search places">
+            <label class="search-field search-main">
+              <span class="field-icon" aria-hidden="true">⌕</span>
+              <span class="field-text">Search</span>
+              <input id="searchInput" type="search" autocomplete="off" placeholder="plov, rooftop, qutab, museum">
+            </label>
+
+            <label class="search-field">
+              <span class="field-icon" aria-hidden="true">⌖</span>
+              <span class="field-text">City</span>
+              <select id="citySelect">
+                <option value="all">All Azerbaijan</option>
+                <option value="Baku">Baku</option>
+                <option value="Sheki">Sheki</option>
+                <option value="Qusar">Qusar</option>
+                <option value="Ganja">Ganja</option>
+              </select>
+            </label>
+
+            <button class="primary-button" type="submit">
+              <span aria-hidden="true">↗</span>
+              <span>Search</span>
+            </button>
+          </form>
+
+          <div class="category-rail" id="categoryRail" role="tablist" aria-label="Place categories"></div>
+        </section>
+
+        <section class="workspace" aria-label="Axtar results workspace">
+          <aside class="filter-panel" aria-label="Filters">
+            <div class="panel-heading">
+              <p class="eyebrow">Filters</p>
+              <button class="ghost-button" id="resetButton" type="button">Reset</button>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Price</span>
+              <div class="segmented" id="priceFilters" aria-label="Price filter">
+                <button class="is-active" type="button" data-price="all">All</button>
+                <button type="button" data-price="$">$</button>
+                <button type="button" data-price="$$">$$</button>
+                <button type="button" data-price="$$$">$$$</button>
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <input id="openToggle" type="checkbox">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Open now</span>
+            </label>
+
+            <label class="toggle-row">
+              <input id="topRatedToggle" type="checkbox">
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>4.8+ rating</span>
+            </label>
+
+            <div class="control-group">
+              <span class="control-label">Sort</span>
+              <select id="sortSelect" class="select-control">
+                <option value="recommended">Recommended</option>
+                <option value="rating">Rating</option>
+                <option value="distance">Distance</option>
+                <option value="reviews">Reviews</option>
+              </select>
+            </div>
+
+            <div class="signal-stack" aria-label="Axtar network signals">
+              <span><strong>88</strong> live tables</span>
+              <span><strong>41</strong> open terraces</span>
+              <span><strong>16</strong> route jumps</span>
+            </div>
+          </aside>
+
+          <section class="results-shell" id="results" aria-labelledby="resultsTitle">
+            <div class="results-head">
+              <div>
+                <p class="eyebrow">Live matches</p>
+                <h2 id="resultsTitle">Top Finds</h2>
+              </div>
+              <p id="resultCount" class="result-count" aria-live="polite"></p>
+            </div>
+
+            <div class="results-list" id="resultsList"></div>
+          </section>
+
+          <section class="right-rail" aria-label="Map and selected place">
+            <div class="map-stage" id="map" aria-labelledby="mapTitle">
+              <div class="map-topline">
+                <div>
+                  <p class="eyebrow">Hyperlocal</p>
+                  <h2 id="mapTitle">Azerbaijan Map</h2>
+                </div>
+                <span class="map-badge">Live</span>
+              </div>
+
+              <div class="map-canvas" id="mapCanvas" aria-label="Interactive place map"></div>
+            </div>
+
+            <article class="spotlight" id="spotlight" aria-live="polite"></article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
